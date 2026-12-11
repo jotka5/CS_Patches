@@ -2,7 +2,7 @@
 #define MEMUTILS_H
 
 #include "patternscan.h"
-#include "Handles.h"
+#include "handles.h"
 #include <string.h>
 
 //External programs might want to use custom RPM/WPM functions

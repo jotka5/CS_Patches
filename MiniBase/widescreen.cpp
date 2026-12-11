@@ -1,7 +1,7 @@
 #define _USE_MATH_DEFINES // for C++
 #include <cmath>
 #include "main.h"
-#include "gl/GL.h"
+#include <GL/gl.h>
 void (APIENTRY* qglFrustum)(GLdouble left, GLdouble right, GLdouble bottom, GLdouble top, GLdouble zNear, GLdouble zFar) = NULL;
 float(__cdecl* V_CalcFov)(float fov_x, float width, float height);
 void(__cdecl* MYgluPerspective_Orig)(GLdouble fovy, GLdouble aspect, GLdouble zNear, GLdouble zFar);
@@ -22,8 +22,16 @@ float __cdecl CalcFov(float fov_x, float width, float height)
 	return  new_y;
 }
 
+extern void PatchLog(const char *fmt, ...);
+
 int(HUD_UpdateClientData)(client_data_t* pcldata, float flTime)
 {
+	{
+		static int calls = 0;
+		if (calls < 3)
+			PatchLog("wide hud update %d fov=%.1f", ++calls, pcldata ? pcldata->fov : -1.0f);
+	}
+
 	auto ret = g_Client.HUD_UpdateClientData(pcldata, flTime);
 	g_Engine.pfnGetScreenInfo(&g_Screen);
 	if (g_Screen.iWidth * 3 == 4 * g_Screen.iHeight || g_Screen.iWidth * 4 == g_Screen.iHeight * 5)

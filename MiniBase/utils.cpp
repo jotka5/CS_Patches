@@ -22,26 +22,12 @@ int native_strlen(char* pStr)
 
 void native_memcpy(void* dst, const void* src, size_t count)
 {
-	_asm
-	{
-		mov	edi, [dst]
-		mov	esi, [src]
-		mov	ecx, [count]
-		rep	movsb
-	}
+    memcpy(dst, src, count);
 }
 
 void native_memset(void* szBuffer, DWORD dwLen, DWORD dwSym)
 {
-	_asm
-	{
-		pushad
-		mov edi, [szBuffer]
-		mov ecx, [dwLen]
-		mov eax, [dwSym]
-		rep stosb
-		popad
-	}
+    memset(szBuffer, dwSym, dwLen);
 }
 
 

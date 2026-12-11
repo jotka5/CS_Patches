@@ -1,10 +1,11 @@
-#include "PatternScan.h"
-#include "MemUtils.h"
+#include "patternscan.h"
+#include "memutils.h"
 #include <cstring>
 #include <vector>
 #include <assert.h>
 #include <cstdlib>
 #include <map>
+#include <cstdio>
 
 #pragma warning(disable: 4244)
 #pragma warning(disable: 4267)

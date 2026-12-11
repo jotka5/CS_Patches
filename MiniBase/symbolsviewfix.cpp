@@ -1,7 +1,15 @@
 #include "main.h"
 
-BOOL WINAPI GetCharABCWidthsW_Hooked(void *pThis, HDC hdc, UINT wFirst, UINT wLast, LPABC lpABC)
+extern void PatchLog(const char *fmt, ...);
+
+extern "C" BOOL WINAPI GetCharABCWidthsW_Hooked(void *pThis, HDC hdc, UINT wFirst, UINT wLast, LPABC lpABC)
 {
+	{
+		static int calls = 0;
+		if (calls < 3)
+			PatchLog("abc hook %d pThis=%p hdc=%p", ++calls, pThis, (void *)hdc);
+	}
+
 	BOOL bRet = GetCharABCWidthsW(hdc, wFirst, wLast, lpABC);
 
 	lpABC->abcA = lpABC->abcA - *(int *)((BYTE *)pThis + 632);
@@ -11,14 +19,19 @@ BOOL WINAPI GetCharABCWidthsW_Hooked(void *pThis, HDC hdc, UINT wFirst, UINT wLa
 	return bRet;
 }
 
-void __declspec(naked) GetCharABCWidthsW_Helper(HDC hdc, UINT wFirst, UINT wLast, LPABC lpABC)
+// naked trampoline: the call site is "call [GetCharABCWidthsW]"; we patch it to
+// "call Helper". Helper duplicates the return address, stores ebp in the slot
+// that becomes the first argument and jumps to the hook through a pointer, so
+// the assembler never has to know the decorated (stdcall) symbol name.
+extern "C" void *g_qtr3AbcHookTarget = (void *)&GetCharABCWidthsW_Hooked;
+
+extern "C" __attribute__((naked)) void GetCharABCWidthsW_Helper()
 {
-	_asm
-	{
-		push[esp]
-		mov[esp + 4], ebp;
-		jmp GetCharABCWidthsW_Hooked;
-	}
+	__asm__ __volatile__(
+		"pushl (%esp)\n\t"
+		"movl %ebp, 4(%esp)\n\t"
+		"jmp *_g_qtr3AbcHookTarget\n\t"
+	);
 }
 
 void SymbolsViewFix()

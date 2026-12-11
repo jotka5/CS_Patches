@@ -9,6 +9,10 @@
 #pragma warning(disable:4244)
 #pragma warning(disable:4995)
 #include <Windows.h>
+#ifdef __GNUC__
+#include <malloc.h>
+#define alloc malloc
+#endif
 #include <string>
 #include <vector>
 #include <algorithm>
