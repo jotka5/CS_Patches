@@ -32,9 +32,7 @@ Linux cross-build and the QTR3 boombox voice patch.
   the model; if no command ever arrived it pairs the DJ slot by the SteamID
   header of the voice packets.
 - **Diagnostics**: `qtr3_boombox_status` prints the build stamp, box
-  position, slots, gains, fade and the active cvars; `qtr3_patch.log` next
-  to the DLL logs every init step, the first hook calls and an unhandled
-  exception (code/address/module).
+  position, slots, gains, fade and the active cvars.
 - **Loader robustness**: the DLL exports the Miles RIB entry points
   (`_RIB_Main@20`, `RIB_Main@20`, `RIB_Main`, plus a 2-arg `@8` stub) and
   pins itself in memory so `mss32.dll` can never unload it under the
@@ -64,27 +62,7 @@ sudo apt install g++-mingw-w64-i686 gcc-mingw-w64-i686 binutils-mingw-w64-i686
 Output: `MiniBase/MiniBase.asi` (rename it to `CS_Fixes_qtr3Fork.asi` or any
 other `.asi` name).
 
-## Configuration and diagnostics
-
-`qtr3_patch.cfg` next to the DLL switches features without rebuilding
-(all on by default):
-
-```ini
-hex=1        # client.dll/hw.dll byte patches (avatars, unicode)
-bounds=1     # player bounds fix
-color=1      # colored console
-symbols=1    # symbol width fix
-wide=1       # widescreen/FOV fix
-voice=1      # boombox / high quality voice
-```
-
-`0` disables a feature. If the game crashes, set all to `0`: if it still
-crashes the DLL is not the cause; otherwise enable them one by one.
-
-`qtr3_patch.log` (next to the DLL, falls back to `%TEMP%`) is the first
-thing to read after a crash.
-
-Client console:
+## Client console
 
 ```
 qtr3_boombox_status
