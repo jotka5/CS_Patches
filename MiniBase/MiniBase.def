@@ -1,0 +1,7 @@
+LIBRARY MiniBase
+EXPORTS
+    RIB_Main=RIB_Main@20
+    "RIB_Main@20"=RIB_Main@20
+    "_RIB_Main@20"=RIB_Main@20
+    "RIB_Main@8"=RIB_Main2@8
+    "_RIB_Main@8"=RIB_Main2@8
